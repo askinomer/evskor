@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Add Review - EvSkor')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar(${currentUser})}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<div class="container" style="max-width: 720px;">
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+            <h3 class="mb-4">
+                <i class="bi bi-plus-circle"></i> Add a New Review
+            </h3>
+
+            <form th:action="@{/reviews/create}" method="post" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label class="form-label">Address</label>
+                    <input type="text" name="address" class="form-control"
+                           placeholder="e.g. Kadikoy, Moda Cd. No:5" required maxlength="255"/>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea name="description" class="form-control" rows="6"
+                              placeholder="Write about your experience with the house and the landlord..."
+                              required maxlength="4000"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Rating</label>
+                    <select name="rating" class="form-select" required>
+                        <option value="" disabled selected>Choose a rating</option>
+                        <option value="5">★★★★★ (Excellent)</option>
+                        <option value="4">★★★★ (Good)</option>
+                        <option value="3">★★★ (Average)</option>
+                        <option value="2">★★ (Poor)</option>
+                        <option value="1">★ (Terrible)</option>
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Photo (optional, stored as BLOB)</label>
+                    <input type="file" name="imageFile" accept="image/*" class="form-control"/>
+                    <div class="form-text">Max 5 MB. JPG/PNG.</div>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-check-circle"></i> Save Review
+                </button>
+                <a th:href="@{/}" class="btn btn-outline-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>
